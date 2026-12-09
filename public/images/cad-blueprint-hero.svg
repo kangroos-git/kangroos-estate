@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <rect width="1200" height="760" fill="#09090B"/>
+  <g stroke="#27272A" stroke-width="1">
+    <line x1="0" y1="80" x2="1200" y2="80"/><line x1="0" y1="160" x2="1200" y2="160"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="320" x2="1200" y2="320"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/><line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="0" y1="560" x2="1200" y2="560"/><line x1="0" y1="640" x2="1200" y2="640"/>
+    <line x1="120" y1="0" x2="120" y2="760"/><line x1="240" y1="0" x2="240" y2="760"/>
+    <line x1="360" y1="0" x2="360" y2="760"/><line x1="480" y1="0" x2="480" y2="760"/>
+    <line x1="600" y1="0" x2="600" y2="760"/><line x1="720" y1="0" x2="720" y2="760"/>
+    <line x1="840" y1="0" x2="840" y2="760"/><line x1="960" y1="0" x2="960" y2="760"/>
+    <line x1="1080" y1="0" x2="1080" y2="760"/>
+  </g>
+  <!-- Central 30-ft spine road -->
+  <rect x="572" y="70" width="56" height="620" fill="#18181B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="600" y1="80" x2="600" y2="680" stroke="#71717A" stroke-width="1.2" stroke-dasharray="8 8"/>
+  <!-- Roundabout & Kangaroo Sculpture -->
+  <circle cx="600" cy="140" r="36" fill="#09090B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="600" cy="140" r="14" fill="#FFFFFF"/>
+  <!-- Left Plot Clusters -->
+  <g stroke="#FAFAFA" stroke-width="1.2" fill="#18181B">
+    <rect x="170" y="160" width="70" height="90"/><rect x="246" y="160" width="70" height="90"/>
+    <rect x="322" y="160" width="70" height="90"/><rect x="398" y="160" width="70" height="90"/>
+    <rect x="474" y="160" width="70" height="90"/>
+    <rect x="170" y="300" width="84" height="68"/><rect x="260" y="300" width="84" height="68"/>
+    <rect x="350" y="300" width="84" height="68"/><rect x="440" y="300" width="84" height="68"/>
+    <rect x="170" y="420" width="68" height="84"/><rect x="244" y="420" width="68" height="84"/>
+    <rect x="318" y="420" width="68" height="84"/><rect x="392" y="420" width="68" height="84"/>
+    <rect x="466" y="420" width="68" height="84"/>
+  </g>
+  <!-- Right Plot Clusters -->
+  <g stroke="#FAFAFA" stroke-width="1.2" fill="#18181B">
+    <rect x="656" y="210" width="120" height="72"/><rect x="782" y="210" width="120" height="72"/>
+    <rect x="908" y="210" width="120" height="72"/>
+    <rect x="656" y="330" width="72" height="84"/><rect x="734" y="330" width="72" height="84"/>
+    <rect x="812" y="330" width="72" height="84"/><rect x="890" y="330" width="72" height="84"/>
+    <rect x="968" y="330" width="72" height="84"/>
+    <rect x="656" y="460" width="72" height="84"/><rect x="734" y="460" width="72" height="84"/>
+    <rect x="812" y="460" width="72" height="84"/><rect x="890" y="460" width="72" height="84"/>
+    <rect x="968" y="460" width="72" height="84"/>
+  </g>
+  <!-- Architectural Labels -->
+  <text x="64" y="54" fill="#A1A1AA" font-family="monospace" font-size="13" letter-spacing="3">MASTER CAD DRAWING // SCALE 1:1200 // CHANGUIL - DIGRA, KHARAGPUR</text>
+  <text x="64" y="720" fill="#71717A" font-family="monospace" font-size="12">30' WIDE CONCRETE SPINE ROAD • 20' INTERNAL ROADS • UNDERGROUND DRAINAGE &amp; ELECTRIC LINES</text>
+  <circle cx="1120" cy="84" r="24" stroke="#71717A" stroke-width="1.2"/>
+  <path d="M1120 66L1126 88L1120 82L1114 88Z" fill="#FFFFFF"/>
+  <text x="1115" y="124" fill="#FFFFFF" font-family="monospace" font-size="11">N</text>
+</svg>
