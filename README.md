@@ -1,56 +1,54 @@
-# Kangroos Estate — Interactive Real Estate Plot Booking Platform
+# Kangroos Estate
 
-A static-exported (`output: 'export'`), monochrome editorial real estate plot-booking platform built for **Kangroos Estate Pvt Ltd** (Kharagpur, West Bengal), featuring a **1:1200 CAD-extracted interactive SVG plot layout** (Blocks A–Q, 189+ plots), customer portal, WhatsApp & callback workflows, and an administrative CRM & inventory console powered directly by **Supabase** from the browser for **GitHub Pages** hosting.
+Plot booking and inventory portal for **Kangroos Estate Pvt Ltd** (Changuail, Digra, Kharagpur).
 
----
+Built with Next.js (static export for GitHub Pages) and Supabase (Auth, Postgres, Realtime, and Row Level Security).
 
-## Key Features
+## What's Inside
 
-- **1:1200 Interactive CAD Plot Map (`/projects/kangroos-estate-flagship`)**
-  - Digitized from the architectural CAD drawing: twin `5'×5'` entrance check posts, Kangaroo Market Blocks 1 & 2, Kangaroo Sculpture & Tower roundabout, `30'` central concrete spine road with `3'` drain line, `20'` internal concrete roads, Future Commercial Expansion Zones 1 & 2, and all **17 residential blocks (A–Q)**.
-  - Zoom/pan/touch map with block quick-jump, plot search, corner/area filters, and semantic status colors (`Green` Available, `Red` Sold, `Yellow` Temporarily Reserved, `Blue` Selected, `Grey` Blocked).
-  - Multi-plot selection calculator + 3-option request flow: **Request Booking**, **Request Callback**, and **WhatsApp Enquiry** (`wa.me/918670290777`).
-- **Static GitHub Pages + Supabase Browser Architecture**
-  - Builds to a pure static bundle in `out/` (`output: 'export'`, `trailingSlash: true`, `public/.nojekyll`) and includes `.github/workflows/deploy-pages.yml` for automated GitHub Pages deployment.
-  - Connects directly from the browser to **Supabase (PostgreSQL + Auth + Realtime + RLS + PL/pgSQL RPCs)** when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set.
-  - Falls back to a browser preview store (`localStorage` + built-in CAD seed data) before Supabase keys are configured.
-- **Customer Portal (`/dashboard`) & Admin Console (`/admin`)**
-  - Customer registration, login, password reset, profile updates, booking tracking, and notifications.
-  - Admin inventory management, CRM for bookings/enquiries/callbacks, visual layout editor, and audit logs protected by Supabase Auth & Row Level Security.
+- **Interactive 1:1200 Plot Map (`/projects/kangroos-estate-flagship`)**: Zoomable SVG layout covering Blocks A–Q (199 plots), internal roads, and commercial blocks. Buyers can filter plots, check dimensions/pricing, and send booking requests, callbacks, or WhatsApp enquiries.
+- **Customer Portal (`/dashboard`)**: Sign up, log in, reset password, and track submitted plot bookings, enquiries, and callback requests.
+- **Admin Console (`/admin`)**: Manage plot statuses (`available`, `sold`, `reserved`, `blocked`), update prices, review incoming booking/enquiry/callback requests, and inspect activity logs.
 
----
+## Local Setup
 
-## Connecting Your Supabase Database
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and fill in your Supabase URL and publishable/anon key:
+   ```bash
+   cp .env.example .env.local
+   ```
+   *(Without `.env.local`, the app runs in browser preview mode using the built-in CAD seed data and `localStorage`.)*
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000`.
 
-1. Create a project at [https://supabase.com](https://supabase.com).
-2. Open **SQL Editor** in Supabase and run both migrations in order:
+## Supabase Setup
+
+1. Create a Supabase project and run both SQL files in the **SQL Editor** in order:
    - `supabase/migrations/001_schema.sql`
    - `supabase/migrations/002_static_browser_rls.sql`
-3. In Supabase **Authentication → URL Configuration**, add your GitHub Pages URL (e.g. `https://<username>.github.io/<repo>/login/` and `https://<username>.github.io/<repo>/reset-password/`) to **Redirect URLs**.
-4. Copy `.env.example` to `.env.local` and fill in your Supabase keys (keep `SUPABASE_SERVICE_ROLE_KEY` local-only for seeding; **never** commit `.env.local` or expose `SUPABASE_SERVICE_ROLE_KEY` in GitHub Pages).
-5. Seed the CAD plots, flagship project, and admin user into Supabase:
+2. In **Authentication -> URL Configuration**, add your live `/login/` and `/reset-password/` URLs under **Redirect URLs**.
+3. If you are seeding a fresh database locally, add `SUPABASE_SERVICE_ROLE_KEY` to `.env.local` (keep it out of Git and GitHub Actions) and run:
    ```bash
    node --env-file=.env.local scripts/seed-supabase.mjs
    ```
 
----
+## GitHub Pages Deployment
 
-## Deploying to GitHub Pages
+The workflow in `.github/workflows/deploy-pages.yml` builds the static `out/` directory on pushes to `main` and publishes it to GitHub Pages.
 
-1. Push this repository to GitHub (`main` or `master` branch).
-2. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Open **Settings → Secrets and variables → Actions → Variables** (or **Secrets**) and add:
+1. In GitHub **Settings -> Pages**, set **Source** to **GitHub Actions**.
+2. In **Settings -> Secrets and variables -> Actions -> Variables**, add:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Push a commit (or trigger **Deploy to GitHub Pages** in the **Actions** tab). GitHub Actions automatically configures `NEXT_PUBLIC_BASE_PATH` and deploys `out/` to GitHub Pages.
 
----
+## Useful Commands
 
-## Local Development & Static Build
-
-```bash
-npm install
-npm run dev       # Local dev server (http://localhost:3000)
-npm run build     # Generates static output in ./out/
-npm run lint      # ESLint check
-```
+- `npm run dev` - start local dev server
+- `npm run build` - build static export into `out/`
+- `npm run lint` - run ESLint
